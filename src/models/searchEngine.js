@@ -27,7 +27,6 @@ export class SearchEngine {
 
     const results = []
 
-    // Calculate word frequency score for each page
     for (let i = 0; i < this.pageDb.getPageCount(); i++) {
       const page = this.pageDb.getPage(i)
       const score = this.getFrequencyScore(page, queryWordId)
@@ -41,10 +40,8 @@ export class SearchEngine {
       }
     }
 
-    // Sort by score (highest first)
     results.sort((a, b) => b.score - a.score)
 
-    // Return top 5 results
     return results
   }
 

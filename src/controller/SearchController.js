@@ -24,7 +24,6 @@ export class SearchController {
         return res.status(400).json({ error: 'Query parameter is required' })
       }
 
-      // Initialisera search engine
       if (!SearchController.searchEngine) {
         const pageDb = new PageDatabase()
         const dataPath = path.join(
@@ -41,14 +40,13 @@ export class SearchController {
 
       const results = SearchController.searchEngine.search(query)
 
-      // ✅ Räkna INNAN normalisering
       const totalCount = results.length
 
       const normalized = SearchController.searchEngine.normalizeScores(results)
 
       res.json({
         query,
-        totalCount, // ✅ Nu visar total antal träffar
+        totalCount,
         results: normalized.slice(0, 5).map((r) => ({
           url: r.url,
           score: r.score.toFixed(2)

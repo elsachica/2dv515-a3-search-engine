@@ -1,6 +1,5 @@
 import fs from 'fs/promises'
 import path from 'path'
-// Import or define the PageDatabase type for JSDoc
 /**
  * @typedef {import('./pageDatabase').PageDatabase} PageDatabase
  */
@@ -18,7 +17,6 @@ export class PageIndexer {
    */
   static async indexPages (pageDb, dataPath) {
     try {
-      // Läs alla mappar i dataPath dynamiskt
       const dirs = await fs.readdir(dataPath, { withFileTypes: true })
 
       for (const dir of dirs) {

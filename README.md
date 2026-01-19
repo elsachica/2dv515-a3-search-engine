@@ -1,80 +1,68 @@
 # A3 - Search Engine
 
-## Description
+A web-based search engine for Wikipedia articles built with Node.js and Express.
 
-* In this assignment, you shall implement a basic search engine for Wikipedia articles.
-* You can use any programming language you like.
-* You shall present your application and code at an oral examination.
+## Overview
 
-## Submission instructions
+This project implements a search engine that indexes Wikipedia articles and ranks search results based on word frequency. The system consists of a REST API backend and a web frontend.
 
-See the [Deadlines and Submissions](https://coursepress.lnu.se/courses/web-intelligence/study-guide/deadlines-and-submissions) page.
+## How It Works
 
-## Requirements
+1. **Indexing**: On first request, the system reads all Wikipedia files and converts words to unique ID numbers for fast lookup
+2. **Search**: User enters a search term, which is converted to an ID
+3. **Ranking**: The engine counts word occurrences in each article and normalizes scores between 0-1
+4. **Results**: Returns top 5 results with page URL and relevance score
 
-<table>
-  <tr>
-    <th>Grade</th>
-    <th>Requirements</th>
-  </tr>
-  <tr>
-    <td>E</td>
-    <td>
-      <ul>
-        <li>Implement a basic search engine that index all pages in the <em>Wikipedia</em> dataset (see <a href="https://coursepress.lnu.se/courses/web-intelligence/assignments/datasets">Datasets</a> page).</li>
-        <li>Search queries shall only contain single words.</li>
-        <li>Results shall be ranked using the word frequency metric.</li>
-        <li>The user shall input the search queries in a web client, and display the search results returned from the server.</li>
-        <li>Display the top 5 search results with page and rank score.</li>
-        <li>Implement the system using a REST web service where:
-          <ol>
-            <li>client sends a request to a server.</li>
-            <li>the server responds with <em>JSON</em> data.</li>
-            <li>the <em>json</em> data is decoded and presented in a client GUI.</li>
-          </ol>
-        </li>
-      </ul>
-    </td>
-  </tr>
-  <tr>
-    <td>C-D</td>
-    <td>
-    <ul>
-      <li>It shall be possible to use search queries of more than one word.</li>
-      <li>Results shall be ranked using:<br /><code>score = word_frequency + 0.8 * document_location</code></li>
-      <li>Display the top five search results with page and rank score.</li>
-      </ul>
-    </td>
-  </tr>
-  <tr>
-    <td>A-B</td>
-    <td>
-      <ul>
-        <li>Implement the PageRank algorithm and use it to rank the search results.</li>
-        <li>Run the algorithm for 20 iterations.</li>
-        <li>Results shall be ranked using:<br /><code>score = word_frequency + 0.8 * document_location + 0.5 * pagerank</code></li>
-        <li>Display the top five search results with page and rank score.</li>
-      </ul>
-    </td>
-  </tr>
-</table>
+## Architecture
 
-> Note that the dataset has been updated, so the last part of the recording results is inaccurate. The slides PDF has been updated to the new dataset.
+**Backend Components:**
+- `SearchController` - Handles HTTP requests and coordinates the search process
+- `PageIndexer` - Reads Wikipedia files and extracts words
+- `PageDatabase` - Stores pages and maps words to ID numbers
+- `SearchEngine` - Performs search and calculates word frequency scores
 
-## Test cases
+**Frontend:**
+- HTML form for search input
+- JavaScript to send requests and display results
+- CSS styling
 
-Here are some test cases you can use to verify that your search engine works correctly.
+## Installation
 
-### Grade E
+```bash
+npm install
+npm start
+```
 
-![resources/A3-E.png](.readme/A3-E.png)
+Server runs on http://localhost:3002
 
-### Grade C-D
+## Usage
 
-![resources/A3-CD.png](.readme/A3-CD.png)
+1. Enter a search word in the search box
+2. Click "Search"
+3. View top 5 results with relevance scores
 
-### Grade A-B
+## API
 
-![resources/A3-AB.png](.readme/A3-AB.png)
+**GET** `/api/search?query=word`
 
-> Note that updating PageRanks can be very slow if implemented with inefficient data structures. As a comparison, my Python implementation takes around four seconds to update PageRanks. It is okay if your PageRank scores differ slightly, ±0.02, compared to the test cases.
+### Response
+
+```json
+{
+  "query": "game",
+  "totalCount": 138,
+  "results": [
+    {
+      "url": "Video_game",
+      "score": "1.00"
+    }
+  ]
+}
+```
+
+## Technology Stack
+
+- Node.js & Express.js
+- EJS templating
+- Vanilla JavaScript
+- CSS
